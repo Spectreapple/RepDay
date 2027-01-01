@@ -1,31 +1,72 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Repday · Workout tracker</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9f7">
+<script>
+const rootTheme=document.documentElement
+function applyTheme(dark){
+ rootTheme.dataset.theme=dark?'dark':'light'
+ document.querySelector('meta[name=theme-color]').content=dark?'#101514':'#f8f9f7'
+ const toggle=document.getElementById('themeSwitch')
+ if(toggle){toggle.title=dark?'Switch to light mode':'Switch to dark mode';toggle.setAttribute('aria-label',toggle.title)}
+}
+let savedTheme
+try{savedTheme=localStorage.getItem('repdayTheme')}catch{}
+applyTheme(savedTheme?savedTheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
+</script>
+<title>Repday · Workout tracker</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:860px;padding:24px 18px 60px;background:#f6f5f0;color:#192725;font:16px Arial,sans-serif}header,section,nav,article{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:26px}strong{font-size:25px;letter-spacing:-1px;display:flex;align-items:center;gap:9px}button,input{font:inherit;color:inherit;border:0;border-radius:12px;padding:13px;background:transparent;min-width:0}button{cursor:pointer;font-weight:bold}button:hover{filter:brightness(.93);background-color:#dedfd6}header button,nav button{background:white;border:1px solid #dedfd8;font-size:14px}aside{background:#193631;border-radius:22px;color:white;position:relative;overflow:hidden;padding:28px}aside svg{position:absolute;height:100%;right:0;top:0;width:54%}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-1.6px;margin:6px 0 25px}small,label{font-size:13px;font-weight:bold;color:#66736e}aside small{color:#bed1c9}aside div{position:relative}b{font-size:24px}aside span{margin-right:22px;font-size:14px}nav{margin:20px 0 12px}nav button{padding:9px 14px}main{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}main button{padding:12px 0 6px;background:white;font-size:18px}main small{display:block;color:inherit;font-weight:400;margin-bottom:7px}main button:after{content:'';display:block;margin:6px auto 0;border-radius:50%;width:5px;height:5px}.logged:after{background:#ff743e}.active,.active:hover{background:#193631;color:white}form,article{background:white;border:1px solid #e6e6df;border-radius:18px;padding:20px;margin-top:18px}form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}input{display:block;width:100%;margin-top:7px;background:#f6f6f2;border:1px solid #e5e6df;font-weight:400;font-size:16px}.cta,.cta:hover{background:#ff7846;color:#241e18;grid-column:1/-1}h2{font-size:21px;letter-spacing:-.6px;margin:24px 0 0}article{margin-top:10px;padding:15px;overflow-wrap:anywhere}article div{flex:1;min-width:0}p{text-align:center;color:#68746f;font-size:14px;padding:22px;border:1px dashed #cdd1c9;border-radius:14px}article button{padding:10px;font-size:14px}dialog{border:none;border-radius:20px;width:min(94%,500px);color:inherit}dialog::backdrop{background:#10232088}dialog h2{margin:0}dialog article{cursor:pointer} @media(max-width:600px){form{grid-template-columns:1fr 1fr;padding:16px}label:first-child{grid-column:1/-1}aside{padding:20px}aside svg{width:46%;opacity:.85}aside span{margin-right:12px}aside div{text-shadow:0 1px 5px #193631}main{gap:4px}body{padding:18px 13px}article{padding:12px}}
+*{box-sizing:border-box}body{margin:auto;max-width:860px;padding:24px 18px 60px;background:var(--page,#f6f5f0);color:var(--text,#192725);font:16px Arial,sans-serif}header,section,nav,article{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:26px}strong{font-size:25px;letter-spacing:-1px;display:flex;align-items:center;gap:9px}button,input{font:inherit;color:inherit;border:0;border-radius:12px;padding:13px;background:transparent;min-width:0}button{cursor:pointer;font-weight:bold}button:hover{filter:brightness(.93);background-color:var(--hover,#dedfd6)}header button,nav button{background:var(--surface,white);border:1px solid var(--edge,#dedfd8);font-size:14px}aside{background:var(--pressed,#193631);border-radius:22px;color:white;position:relative;overflow:hidden;padding:28px}aside svg{position:absolute;height:100%;right:0;top:0;width:54%}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-1.6px;margin:6px 0 25px}small,label{font-size:13px;font-weight:bold;color:var(--muted,#66736e)}aside small{color:#bed1c9}aside div{position:relative}b{font-size:24px}aside span{margin-right:22px;font-size:14px}nav{margin:20px 0 12px}nav button{padding:9px 14px}main{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}main button{padding:12px 0 6px;background:var(--surface,white);font-size:18px}main small{display:block;color:inherit;font-weight:400;margin-bottom:7px}main button:after{content:'';display:block;margin:6px auto 0;border-radius:50%;width:5px;height:5px}.logged:after{background:#ff743e}.active,.active:hover{background:var(--pressed,#193631);color:white}form,article{background:var(--surface,white);border:1px solid var(--edge,#e6e6df);border-radius:18px;padding:20px;margin-top:18px}form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}input{display:block;width:100%;margin-top:7px;background:var(--field,#f6f6f2);border:1px solid var(--edge,#e5e6df);font-weight:400;font-size:16px}.cta,.cta:hover{background:#ff7846;color:#241e18;grid-column:1/-1}h2{font-size:21px;letter-spacing:-.6px;margin:24px 0 0}article{margin-top:10px;padding:15px;overflow-wrap:anywhere}article div{flex:1;min-width:0}p{text-align:center;color:var(--muted,#68746f);font-size:14px;padding:22px;border:1px dashed var(--edge,#cdd1c9);border-radius:14px}article button{padding:10px;font-size:14px}dialog{border:none;border-radius:20px;width:min(94%,500px);color:inherit}dialog::backdrop{background:#10232088}dialog h2{margin:0}dialog article{cursor:pointer} @media(max-width:600px){form{grid-template-columns:1fr 1fr;padding:16px}label:first-child{grid-column:1/-1}aside{padding:20px}aside svg{width:46%;opacity:.85}aside span{margin-right:12px}aside div{text-shadow:0 1px 5px var(--pressed,#193631)}main{gap:4px}body{padding:18px 13px}article{padding:12px}}
 </style>
-<header><strong><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#ff7846"/><path d="M6 18h24M10 12v12m5-15v18m6-18v18m5-15v12" stroke="#192725" stroke-width="3" transform="rotate(-32 18 18)"/></svg>Repday</strong><button onclick="historyView()">History</button></header>
+<style>
+:root{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--page:#101514;--surface:#1b2221;--text:#f2f6f4;--muted:#b2c2bd;--edge:#333e3b;--chip:#2a3532;--hover:#293430;--field:#141b19;--pressed:#356653;--warm:#ffa77f;--base:#475753;--zone:#889f97;--tag:#522f22;--label:#ffccaf;}
+dialog{background:var(--surface,white)}
+textarea{background:var(--field,white);color:inherit}
+#themeSwitch{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:var(--chip,#e9efec);color:var(--text,#193631)}
+#themeSwitch svg{grid-area:1/1}
+#themeSwitch .sun{opacity:0;transform:rotate(-70deg) scale(.5)}
+[data-theme=dark] #themeSwitch .moon{opacity:0;transform:rotate(70deg) scale(.5)}
+[data-theme=dark] #themeSwitch .sun{opacity:1;transform:none;color:#ffb58d}
+[data-theme=dark] #weekly{accent-color:#ff925e}
+[data-theme=dark] #maps .zone:hover:not(.on):not(.related){fill:#acc6bb}
+@media(prefers-reduced-motion:no-preference){
+#themeSwitch svg{transition:opacity .2s,transform .32s ease}
+body,#agenda,#detail,form,article,input,textarea,#maps{transition:background-color .22s,color .22s,border-color .22s}
+}
+</style>
+<header><strong><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#ff7846"/><path d="M6 18h24M10 12v12m5-15v18m6-18v18m5-15v12" stroke="#192725" stroke-width="3" transform="rotate(-32 18 18)"/></svg>Repday</strong><section style="gap:2px"><button onclick="historyView()">History</button>
+<button type="button" id="themeSwitch" aria-label="Switch to dark mode">
+<svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3a9 9 0 1 0 9.9 10Z"/></svg>
+<svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button></section></header>
+<script>
+applyTheme(rootTheme.dataset.theme==='dark')
+document.getElementById('themeSwitch').onclick=()=>{
+ applyTheme(rootTheme.dataset.theme!=='dark')
+ try{localStorage.setItem('repdayTheme',rootTheme.dataset.theme)}catch{}
+}
+</script>
 <aside id="stats"></aside>
 <nav><strong id="month"></strong><section><button onclick="selectDay(today())">Today</button><button aria-label="Previous week" onclick="move(-7)">‹</button><button aria-label="Next week" onclick="move(7)">›</button></section></nav>
 
 <style>
 [hidden]{display:none!important}body{max-width:760px;padding-top:16px}header{margin-bottom:15px}aside{padding:19px 22px}aside svg{width:45%}h1{margin:0 0 6px;font-size:30px}
-#agenda{background:white;border-radius:20px;overflow:hidden;padding:0 16px}
-.date{display:flex;width:100%;align-items:center;text-align:left;gap:16px;border-radius:0;padding:10px 0;min-height:74px;border-bottom:1px solid #eeefec}
-.date:last-child{border:0}.date:hover{background:#f8faf8}.date span:first-child{width:49px;flex:none;text-align:center;padding:5px;border-radius:12px;font-size:20px}.date small{display:block;font-size:12px;margin-bottom:2px}.date span:nth-child(2){flex:1;overflow-wrap:anywhere}.date em{font-weight:400;color:#84918c;font-style:normal;font-size:15px}.date i{font-style:normal;color:#406258;background:#edf3ef;border-radius:50%;width:32px;line-height:32px;text-align:center;font-size:21px}.now span:first-child{background:#ff8959}.now small:first-child{color:inherit}.date span:nth-child(2) small{margin-top:5px;color:#577267}
-#detail{background:white;border-radius:18px;padding:16px}#detail h2{margin:12px 0 18px}#detail label{display:block;margin-bottom:15px}
-#parts,#types{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 16px}#detail button:not(.cta){font-size:14px;padding:10px 12px;background:#eff2ef}#detail button[aria-pressed=true]{background:#193631;color:white}.cta{width:100%}textarea{display:block;width:100%;font:16px Arial;border:1px solid #ddd;border-radius:12px;padding:12px;margin-top:8px}summary{cursor:pointer;font-weight:bold;padding:16px 0}#detail form{margin:0;padding:12px}#detail #clearDay{color:#943b21}#past{overflow-wrap:anywhere}
+#agenda{background:var(--surface,white);border-radius:20px;overflow:hidden;padding:0 16px}
+.date{display:flex;width:100%;align-items:center;text-align:left;gap:16px;border-radius:0;padding:10px 0;min-height:74px;border-bottom:1px solid var(--edge,#eeefec)}
+.date:last-child{border:0}.date:hover{background:var(--hover,#f8faf8)}.date span:first-child{width:49px;flex:none;text-align:center;padding:5px;border-radius:12px;font-size:20px}.date small{display:block;font-size:12px;margin-bottom:2px}.date span:nth-child(2){flex:1;overflow-wrap:anywhere}.date em{font-weight:400;color:var(--muted,#84918c);font-style:normal;font-size:15px}.date i{font-style:normal;color:#406258;background:var(--chip,#edf3ef);border-radius:50%;width:32px;line-height:32px;text-align:center;font-size:21px}.now span:first-child{background:#ff8959}.now small:first-child{color:inherit}.date span:nth-child(2) small{margin-top:5px;color:var(--muted,#577267)}
+#detail{background:var(--surface,white);border-radius:18px;padding:16px}#detail h2{margin:12px 0 18px}#detail label{display:block;margin-bottom:15px}
+#parts,#types{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 16px}#detail button:not(.cta){font-size:14px;padding:10px 12px;background:var(--chip,#eff2ef)}#detail button[aria-pressed=true]{background:var(--pressed,#193631);color:white}.cta{width:100%}textarea{display:block;width:100%;font:16px Arial;border:1px solid var(--edge,#ddd);border-radius:12px;padding:12px;margin-top:8px}summary{cursor:pointer;font-weight:bold;padding:16px 0}#detail form{margin:0;padding:12px}#detail #clearDay{color:var(--warm,#943b21)}#past{overflow-wrap:anywhere}
 </style>
 <style>
-body{max-width:660px;background:#f8f9f7;font-family:system-ui,sans-serif;padding-top:24px}
-header{margin-bottom:28px}header strong{font-size:21px}header button,nav button{background:transparent;border:none;color:#47605a}
-aside{background:none;color:inherit;padding:0;display:flex;align-items:baseline;justify-content:space-between}aside small{color:#65756f;font-weight:500}h1{font-size:32px;letter-spacing:-1.3px}
-nav{margin:4px 0 12px}nav section{gap:0}nav button{padding:0;width:38px;height:40px;font-size:25px}nav button:first-child{width:auto;padding:0 10px;font-size:14px}#month{font-size:15px;letter-spacing:-.3px;font-weight:500;color:#53645f}
-#agenda,#detail{box-shadow:0 3px 20px #16392b06;border:1px solid #e7ebe7}
+body{max-width:660px;background:var(--page,#f8f9f7);font-family:system-ui,sans-serif;padding-top:24px}
+header{margin-bottom:28px}header strong{font-size:21px}header button,nav button{background:transparent;border:none;color:var(--muted,#47605a)}
+aside{background:none;color:inherit;padding:0;display:flex;align-items:baseline;justify-content:space-between}aside small{color:var(--muted,#65756f);font-weight:500}h1{font-size:32px;letter-spacing:-1.3px}
+nav{margin:4px 0 12px}nav section{gap:0}nav button{padding:0;width:38px;height:40px;font-size:25px}nav button:first-child{width:auto;padding:0 10px;font-size:14px}#month{font-size:15px;letter-spacing:-.3px;font-weight:500;color:var(--muted,#53645f)}
+#agenda,#detail{box-shadow:0 3px 20px #16392b06;border:1px solid var(--edge,#e7ebe7)}
 .date{gap:14px;min-height:clamp(64px,9.7vh,86px);padding:7px 0;font-weight:600}
-.date span:first-child{background:none;color:#76817c;font-weight:500;font-size:16px;width:32px;padding:7px 0}
+.date span:first-child{background:none;color:var(--muted,#76817c);font-weight:500;font-size:16px;width:32px;padding:7px 0}
 .date.now span:first-child{background:#ff804c;color:#202e27;border-radius:11px;font-weight:700}
-.date em{color:#586b65;font-weight:500}.date small:empty{display:none}.date i{background:none;color:#84958e;font-weight:400;font-size:23px}
-.date.now i{color:#d8460e}.date.now em{color:#192725;font-weight:700}
-#detail h2{margin:20px 0}#detail #parts,#detail #types{gap:7px}#detail #parts button,#detail #types button{border-radius:24px;font-weight:500}#detail details{border-top:1px solid #e7ebe7}summary{font-size:15px;font-weight:500}#detail .cta{margin:10px 0}#detail section button{background:none!important;padding:8px 0!important}
+.date em{color:var(--muted,#586b65);font-weight:500}.date small:empty{display:none}.date i{background:none;color:var(--muted,#84958e);font-weight:400;font-size:23px}
+.date.now i{color:var(--warm,#d8460e)}.date.now em{color:var(--text,#192725);font-weight:700}
+#detail h2{margin:20px 0}#detail #parts,#detail #types{gap:7px}#detail #parts button,#detail #types button{border-radius:24px;font-weight:500}#detail details{border-top:1px solid var(--edge,#e7ebe7)}summary{font-size:15px;font-weight:500}#detail .cta{margin:10px 0}#detail section button{background:none!important;padding:8px 0!important}
 button{transition:background-color .2s,color .2s,transform .15s,filter .2s}button:active{transform:scale(.97)}
 @keyframes enter{from{opacity:0;transform:translate(var(--x,0px),var(--y,8px))}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -76,26 +117,52 @@ h1{font-size:38px}.date{font-size:18px}.date em{font-size:17px}.date small{font-
 </style>
 <div id="agenda"></div>
 <div id="detail" hidden>
-<section><button onclick="home()">‹ Agenda</button><button id="clearDay" onclick="erase()">Clear day</button></section>
+<section><button type="button" id="agendaBack" style="min-height:44px;min-width:94px;text-align:left">‹ Agenda</button><button id="clearDay" onclick="erase()">Clear day</button></section>
 <h2 id="dateTitle"></h2>
 <style>
 #mode,#days{display:flex;gap:4px;margin:10px 0 16px}
 #detail #mode button,#detail #days button{flex:1;padding:11px 0;min-width:0}
 #detail #days button{font-size:12px}
-#detail #mode button[aria-pressed=true],#detail #days button[aria-pressed=true]{background:#193631;color:white}
-#detail #repeatRow{display:flex;align-items:center;gap:10px;margin:14px 0;color:#192725;font-size:15px}
-#weekly{width:20px;height:20px;margin:0;accent-color:#193631}
-#detail #stopPlan{color:#96391e;background:none;width:100%}
+#detail #mode button[aria-pressed=true],#detail #days button[aria-pressed=true]{background:var(--pressed,#193631);color:white}
+#detail #repeatRow{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--text,#192725);font-size:15px}
+#weekly{width:20px;height:20px;margin:0;accent-color:var(--pressed,#193631)}
+#detail #stopPlan{color:var(--warm,#96391e);background:none;width:100%}
 #schedule{padding:0 0 12px}
 #schedule small{display:block;font-weight:400;line-height:1.5}
-#agenda .pending{color:#a2451e}
-#planError{color:#a02f15;display:block;margin:6px 0}
+#agenda .pending{color:var(--warm,#a2451e)}
+#planError{color:var(--warm,#a02f15);display:block;margin:6px 0}
 </style>
 <div id="mode"><button id="planned" onclick="setMode(true)">Planned</button><button id="done" onclick="setMode(false)">Completed</button></div>
 <label>Workout type<input id="kind" maxlength="60" placeholder="Choose below or type your own"></label>
 <div id="types"></div>
 <details id="muscles"><summary id="muscleLabel">Body parts</summary>
-<div id="parts"></div></details><details id="notePanel"><summary>Notes</summary>
+<style>
+#muscles summary{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#muscles summary:after{content:'⌄';transition:transform .2s}
+#muscles[open] summary:after{transform:rotate(180deg)}
+#maps{display:flex;background:var(--field,#f2f5f2);border-radius:18px;padding:12px 0 6px}
+#maps figure{margin:0;width:50%;text-align:center}
+#maps figure+figure{border-left:1px solid var(--edge,#dfe6e2)}
+#maps figcaption,#parts h3{color:var(--muted,#576964);font:bold 11px system-ui;letter-spacing:1.3px;text-transform:uppercase}
+#maps svg{display:block;width:100%;max-height:342px;margin:auto;fill:var(--base,#d7dfdc)}
+#maps .zone{fill:var(--zone,#abbdb6);stroke:var(--field,#f2f5f2);stroke-width:1.25;stroke-linejoin:round;cursor:pointer;transition:fill .16s}
+@media(hover:hover){#maps .zone:hover{fill:#64887b}}
+#maps .zone.on{fill:#f77340}#maps .zone.related{fill:#ffb48e}
+#detail #parts{display:block;margin-top:0}
+#parts h3{margin:16px 0 7px}
+#parts div,#picks{display:flex;flex-wrap:wrap;gap:6px}
+#detail #parts button,#detail #picks button{font-size:13px;border-radius:22px;padding:10px 12px}
+#detail #picks button{background:var(--tag,#ffdfcd);color:var(--label,#793012)}
+#detail #parts button[aria-pressed=true]{background:var(--pressed,#193631);color:white}
+#detail #resetParts{background:none;color:var(--warm,#a64220);padding:8px}
+#maps+section{margin:6px 0;min-height:32px}
+#muscles{padding-bottom:0}
+@media(min-width:700px){#muscles[open] .picker{display:grid;grid-template-columns:1fr 1fr;gap:18px}.visual{align-self:start;position:sticky;top:10px}#parts h3:first-child{margin-top:0}}
+</style>
+<div class="picker"><div class="visual"><div id="maps"></div>
+<section><small id="partCount" aria-live="polite">Tap a muscle to select</small><button id="resetParts" onclick="selected=[];dirty=true;chips()">Clear all</button></section>
+<div id="picks"></div></div><div id="parts"></div></div>
+</details><details id="notePanel"><summary>Notes</summary>
 <label><textarea aria-label="Notes" id="notes" rows="2" placeholder="How did it go?"></textarea></label></details>
 <div id="schedule">
 <small id="seriesLabel"></small>
@@ -112,8 +179,13 @@ h1{font-size:38px}.date{font-size:18px}.date em{font-size:17px}.date small{font-
 </details></div><dialog id="historyBox"><section><h2>Workout history</h2><button onclick="historyBox.close()">Close</button></section><div id="past"></div></dialog>
 <dialog id="clearPrompt" aria-labelledby="clearTitle" style="max-width:min(390px,92vw);padding:22px">
 <h2 id="clearTitle">Clear day?</h2>
-<div style="margin:14px 0 22px;line-height:1.5;color:#53645f">This will remove the workout, notes and sets for this date only. Other days will stay on your schedule.</div>
+<div style="margin:14px 0 22px;line-height:1.5;color:var(--muted,#53645f)">This will remove the workout, notes and sets for this date only. Other days will stay on your schedule.</div>
 <section><button autofocus onclick="clearPrompt.close()">Cancel</button><button style="background:#ac3926;color:white" onclick="confirmClear()">Yes, clear day</button></section>
+</dialog>
+<dialog id="leavePrompt" aria-labelledby="leaveTitle" style="max-width:min(390px,92vw);padding:22px">
+<h2 id="leaveTitle">Discard changes?</h2>
+<div style="margin:14px 0 22px;line-height:1.5;color:var(--muted,#53645f)">Unsaved edits will be lost. Sets already logged will stay.</div>
+<section><button autofocus onclick="leavePrompt.close()">Keep editing</button><button id="discardEdits" style="background:#ac3926;color:white">Discard</button></section>
 </dialog>
 <script>
 const today=()=>{let d=new Date();d.setHours(12,0,0,0);return d},key=d=>d.toLocaleDateString('sv-SE'),fmt=(d,o)=>d.toLocaleDateString('en-GB',o),escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -154,7 +226,7 @@ dayButtons();setMode(item?!!item.planned:!db[k]?.length&&k>key(today()),true)
 function endRule(){activeRule.end=key(shift(day,-1))}
 function stopRepeats(){
 if(!confirm('Stop this schedule from this day onward? Completed workouts and individually saved days will stay.'))return
-endRule();storePlans();home(true)}
+endRule();storePlans();leaveDay(true)}
 function saveDay(){
 let k=key(day)
 if(!kind.value.trim()&&!selected.length&&!notes.value.trim()&&!db[k]?.length){planError.textContent='Choose a workout type or body part first.';kind.focus();return}
@@ -173,7 +245,7 @@ else delete info[k]
 if(activeRule)item.series=activeRule.id
 info[k]=item
 }
-storePlans();home(true)}
+storePlans();leaveDay(true)}
 function erase(){
  clearTitle.textContent='Clear '+fmt(day,{weekday:'long',day:'numeric',month:'short'})+'?'
  clearPrompt.showModal()
@@ -191,11 +263,40 @@ function confirmClear(){
  storePlans()
  localStorage.setItem('setlog1',JSON.stringify(db))
  clearPrompt.close()
- home(true)
+ leaveDay(true)
 }
-function home(force=false){
-if(!force&&dirty&&!confirm('Discard unsaved workout details? Logged sets will be kept.'))return
-dirty=false;detail.hidden=true;agenda.hidden=false;document.querySelector('nav').hidden=false;document.querySelector('aside').hidden=false;resetForm();render();window.scrollTo(0,0)}
+let pendingHistory=false
+function pushDay(){
+ try{history.pushState({repdayDate:key(day)},'')}catch{}
+}
+function leaveDay(force=false,toHistory=false,fromBrowser=false){
+ if(!force&&dirty){
+  if(fromBrowser)pushDay()
+  pendingHistory=toHistory
+  if(!leavePrompt.open)leavePrompt.showModal()
+  return
+ }
+ if(leavePrompt.open)leavePrompt.close()
+ if(!fromBrowser&&history.state?.repdayDate)history.back()
+ dirty=false;detail.hidden=true;agenda.hidden=false
+ document.querySelector('nav').hidden=false
+ document.querySelector('aside').hidden=false
+ resetForm();render();window.scrollTo(0,0)
+ if(toHistory)historyView()
+}
+document.getElementById('agendaBack').addEventListener('click',()=>leaveDay())
+document.getElementById('discardEdits').addEventListener('click',()=>leaveDay(true,pendingHistory))
+window.addEventListener('popstate',e=>{
+ if(e.state?.repdayDate){
+  if(detail.hidden){if(historyBox.open)historyBox.close();openDay(new Date(e.state.repdayDate+'T12:00:00'),true)}
+  return
+ }
+ if(!detail.hidden){
+  if(clearPrompt.open){clearPrompt.close();pushDay();return}
+  if(leavePrompt.open){leavePrompt.close();pushDay();return}
+  leaveDay(false,false,true)
+ }
+})
 function selectDay(d){
 let dx=d>day?18:-18;day=d;render()
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)agenda.animate([{opacity:0,transform:'translateX('+dx+'px)'},{opacity:1,transform:'none'}],{duration:270,easing:'ease-out'})
@@ -208,7 +309,7 @@ agenda.replaceChildren()
 for(let i=0;i<7;i++){
 let d=shift(start,i),k=key(d),now=k===key(today()),btn=document.createElement('button'),has=present(k),item=itemAt(k),tags=[...(item?.parts||[])]
 if(item?.planned)pending++;else if(has&&item?.type!=='Rest day')count++
-if(db[k]?.length)tags.push(db[k].length+' sets')
+if(tags.length>3)tags=[...tags.slice(0,3),'+'+(tags.length-3)];if(db[k]?.length)tags.push(db[k].length+' sets')
 btn.className='date'+(now?' now':'')
 btn.innerHTML='<span>'+d.getDate()+'</span><span>'+(has?'<small class="'+(item?.planned?'pending':'')+'">'+(now?'Today':fmt(d,{weekday:'long'}))+(item?.planned?' · Planned'+(item.series?' ↻':''):'')+'</small>'+escapeText(titleFor(k)):'<em>'+(now?'Today':fmt(d,{weekday:'long'}))+'</em>')+'<small>'+escapeText(tags.join(' · '))+'</small></span><i>'+(has?'›':'+')+'</i>'
 btn.onclick=()=>openDay(d);agenda.append(btn)}
@@ -224,18 +325,89 @@ function persist(){localStorage.setItem('setlog1',JSON.stringify(db));render()}
 entry.onsubmit=e=>{e.preventDefault();if(!exercise.value.trim())return exercise.focus();let a=db[key(day)]??=[];a[editing<0?a.length:editing]={n:exercise.value.trim(),r:+reps.value,w:+kg.value};if(!info[key(day)]&&activeRule)info[key(day)]={...activeRule.item};if(editing>=0)resetForm();storePlans();persist()}
 function edit(i){let x=db[key(day)][i];editing=i;exercise.value=x.n;kg.value=x.w;reps.value=x.r;cancel.hidden=false;save.textContent='Save changes';exercise.focus()}
 function removeSet(i){if(confirm('Delete this set?')){db[key(day)].splice(i,1);resetForm();persist()}}
+const groups={
+ 'Quick picks':['Full body','Upper body','Lower body','Back','Shoulders','Core','Legs'],
+ 'Chest & shoulders':['Chest','Front delts','Side delts','Rear delts'],
+ 'Back':['Traps','Upper back','Lats','Lower back'],
+ 'Arms':['Biceps','Triceps','Forearms'],
+ 'Core':['Abs','Obliques','Serratus'],
+ 'Hips & legs':['Glutes','Hip flexors','Abductors','Adductors','Quads','Hamstrings','Calves','Shins']
+}
+const broad={'Back':groups.Back,'Shoulders':groups['Chest & shoulders'].slice(1),'Core':groups.Core,'Legs':groups['Hips & legs'],'Lower body':groups['Hips & legs'],'Upper body':[...groups.Back,...groups.Arms,...groups.Core,...groups['Chest & shoulders']]}
+const front={
+ 'Traps':'M69 37 Q65 44 47 48 L68 50Z',
+ 'Front delts':'M53 49 Q36 45 34 68 L45 63Z',
+ 'Side delts':'M38 52 Q28 57 29 77 L35 69Z',
+ 'Chest':'M54 50 Q67 49 79 54 L79 76 Q64 83 48 73 L45 64Z',
+ 'Biceps':'M35 69 L45 64 Q49 83 29 99 Q25 83 35 69Z',
+ 'Triceps':'M45 77 Q42 90 31 100 L38 99Z',
+ 'Forearms':'M27 96 Q18 104 13 135 L20 138 Q32 118 36 101 L29 102Z',
+ 'Serratus':'M48 75 L62 81 L60 96 L51 89Z',
+ 'Obliques':'M51 90 L61 98 L65 126 L55 120Z',
+ 'Abs':'M64 81 L79 80 V93 L63 94Z M63 96 L79 95 V107 L64 107Z M65 109 H79 V121 L66 120Z M67 122 L79 123 V145 Q69 138 67 122Z',
+ 'Hip flexors':'M54 122 L65 128 L74 151 L52 139Z',
+ 'Adductors':'M61 145 L77 155 Q81 174 73 191Z',
+ 'Quads':'M51 140 L60 145 L72 194 L69 216 L57 213 Q42 174 51 140Z',
+ 'Calves':'M69 226 Q81 236 70 274 L66 287 Q70 256 64 234Z',
+ 'Shins':'M54 223 L62 231 L66 288 L59 289 Q56 269 52 250Z'
+}
+const rear={
+ 'Traps':'M70 34 Q66 44 49 48 L80 83 V44Z',
+ 'Rear delts':'M48 48 L54 53 L44 67 L29 73 Q29 53 48 48Z',
+ 'Side delts':'M31 59 L30 72 L36 68 L41 51Z',
+ 'Upper back':'M55 54 L78 84 L64 88 L45 68Z',
+ 'Lats':'M45 71 L65 90 L78 85 L68 104 L57 119Z',
+ 'Lower back':'M79 88 L79 137 L58 128 L69 106Z',
+ 'Triceps':'M32 73 L44 68 Q48 85 34 99 L26 95Z',
+ 'Forearms':'M25 97 Q17 106 13 135 L20 138 L36 102Z',
+ 'Abductors':'M56 126 Q47 140 47 166 L55 153 L62 132Z',
+ 'Glutes':'M59 131 Q80 129 79 149 L78 168 Q62 174 51 161Z',
+ 'Hamstrings':'M49 164 Q62 174 78 170 L69 219 L61 207 L55 218Z',
+ 'Calves':'M57 222 L62 214 L69 222 Q83 241 66 271 L64 289 L59 289 L58 270 Q45 246 57 222Z'
+}
+function drawMap(label,regions){
+const outline='M80 7 Q64 6 67 25 L69 37 Q69 43 47 47 Q29 48 28 76 L24 97 Q16 109 12 135 L5 148 L6 155 L11 149 L9 162 Q17 162 21 139 L37 103 L46 79 L54 120 Q44 159 48 184 L54 219 Q48 242 57 276 L57 291 L49 305 Q49 310 67 308 L68 285 Q79 241 71 221 L80 161Z'
+const mirror='translate(160 0) scale(-1 1)'
+const pair=d=>'<path d="'+d+'"/><path transform="'+mirror+'" d="'+d+'"/>'
+maps.insertAdjacentHTML('beforeend','<figure><figcaption>'+label+'</figcaption><svg viewBox="0 0 160 316" aria-hidden="true">'+pair(outline)+Object.entries(regions).map(([name,d])=>'<g class="zone" data-name="'+name+'"><title>'+name+'</title>'+pair(d)+'</g>').join('')+'</svg></figure>')
+}
+drawMap('Front',front);drawMap('Back',rear)
+maps.onclick=e=>{let zone=e.target.closest('.zone');if(zone)togglePart(zone.dataset.name)}
+function togglePart(name){
+dirty=true
+if(kind.value==='Rest day')kind.value=''
+selected=selected.includes(name)?selected.filter(x=>x!==name):[...selected,name]
+chips()
+}
+function makeButton(box,name,action){
+let b=document.createElement('button');b.textContent=name;b.dataset.name=name;b.onclick=action;box.append(b);return b
+}
+for(let name of ['Strength','Push','Pull','Legs','Full body','Cardio','Mobility','Rest day']){
+makeButton(types,name,()=>{dirty=true;kind.value=name;if(name==='Rest day')selected=[];chips()})}
+for(let [group,list] of Object.entries(groups)){
+let title=document.createElement('h3'),box=document.createElement('div')
+title.textContent=group;parts.append(title,box)
+for(let name of list)makeButton(box,name,()=>togglePart(name))
+}
 function chips(){
-muscleLabel.textContent=selected.length?selected.join(' · '):'Body parts'
-
-types.replaceChildren();parts.replaceChildren()
-for(let [box,list] of [[types,['Strength','Push','Pull','Legs','Full body','Cardio','Mobility','Rest day']],[parts,['Chest','Back','Shoulders','Biceps','Triceps','Forearms','Core','Glutes','Quads','Hamstrings','Calves','Legs','Full body']]]){
-for(let label of list){let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',box===types?kind.value===label:selected.includes(label));b.onclick=()=>{dirty=true;if(box===types){kind.value=label;if(label==='Rest day')selected=[]}else{if(kind.value==='Rest day')kind.value='';selected=selected.includes(label)?selected.filter(v=>v!==label):[...selected,label]}chips();box.children[list.indexOf(label)].focus({preventScroll:true})};box.append(b)}}}
+muscleLabel.textContent=selected.length?(selected.length<=3?selected.join(' · '):selected.length+' muscle groups'):'Muscle groups'
+partCount.textContent=selected.length?selected.length+' selected':'Tap a muscle to select'
+resetParts.hidden=!selected.length
+picks.replaceChildren()
+for(let name of selected)makeButton(picks,name+' ×',()=>togglePart(name))
+for(let b of types.children)b.setAttribute('aria-pressed',kind.value===b.dataset.name)
+for(let b of parts.querySelectorAll('button'))b.setAttribute('aria-pressed',selected.includes(b.dataset.name))
+for(let zone of maps.querySelectorAll('.zone')){
+let name=zone.dataset.name,on=selected.includes(name)
+zone.classList.toggle('on',on)
+zone.classList.toggle('related',!on&&selected.some(s=>s==='Full body'||broad[s]?.includes(name)))
+}}
 kind.oninput=()=>{dirty=true;chips()};notes.oninput=()=>dirty=true
-function openDay(d){
-day=d;muscles.open=false;notePanel.open=false;resetForm();let item=itemAt(key(d));initPlan(key(d),item);selected=item?.parts||[];kind.value=item?.type||'';notes.value=item?.notes||'';dirty=false;more.open=false
+function openDay(d,restoring=false){
+day=d;if(!restoring)pushDay();muscles.open=false;notePanel.open=false;resetForm();let item=itemAt(key(d));initPlan(key(d),item);selected=item?.parts||[];kind.value=item?.type||'';notes.value=item?.notes||'';dirty=false;more.open=false
 dateTitle.textContent=fmt(d,{dateStyle:'full'});chips();render()
 detail.hidden=false;agenda.hidden=true;document.querySelector('nav').hidden=true;document.querySelector('aside').hidden=true;window.scrollTo(0,0)}
-function historyView(){if(!detail.hidden){home();if(!detail.hidden)return}
+function historyView(){if(!detail.hidden)return leaveDay(false,true)
 past.replaceChildren();for(let k of [...new Set([...Object.keys(db),...Object.keys(info)])].sort().reverse()){if(!present(k)||itemAt(k)?.planned)continue;let d=new Date(k+'T12:00:00'),btn=document.createElement('button');btn.style='display:block;text-align:left;width:100%';btn.textContent=fmt(d,{dateStyle:'medium'})+' · '+titleFor(k);btn.onclick=()=>{historyBox.close();openDay(d)};past.append(btn)}if(!past.children.length)past.textContent='Your logged workouts will appear here.';historyBox.showModal()}
-render()
+if(history.state?.repdayDate)openDay(new Date(history.state.repdayDate+'T12:00:00'),true);else render()
 </script></html>
